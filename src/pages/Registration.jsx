@@ -1,8 +1,26 @@
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
+import { validatePassword } from '../utilities/utilityFunctions';
 
 const Registration = () => {
+
+    const handleRegistration = (e) => {
+        e.preventDefault()
+        const form = e.target;
+
+        const name = form.name.value;
+        const photo = form.photo.value;
+        const email = form.email.value;
+        const password = form.password.value;
+
+        const passwordValidation = validatePassword(password)
+
+        if (passwordValidation === null) {
+            
+        }
+    }
+
     return (
         <div className="flex justify-center min-h-screen items-center mt-[-80px]">
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
