@@ -3,6 +3,7 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Registration from "../pages/Registration";
+import PublicRoute from "./PublicRoute";
 
 export const router = createBrowserRouter([
     {
@@ -19,11 +20,27 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/registration",
-                element: <Registration />,
+                element: (
+                    <PublicRoute>
+                        <Registration />
+                    </PublicRoute>
+                ),
             },
             {
                 path: "/login",
-                element: <Login />,
+                element: (
+                    <PublicRoute>
+                        <Login />
+                    </PublicRoute>
+                ),
+            },
+            {
+                path: "/bookshelf",
+                element: (
+                    <PrivateRoute>
+                        {/* <AddTask /> */}
+                    </PrivateRoute>
+                ),
             },
         ],
     },
