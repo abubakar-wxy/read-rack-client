@@ -4,6 +4,9 @@ import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Registration from "../pages/Registration";
 import PublicRoute from "./PublicRoute";
+import PageNotFound from "../pages/PageNotFound";
+import AddBooks from "../pages/AddBooks";
+import PrivateRoute from "./PrivateRoute";
 
 export const router = createBrowserRouter([
     {
@@ -35,13 +38,17 @@ export const router = createBrowserRouter([
                 ),
             },
             {
-                path: "/bookshelf",
+                path: "/add-book",
                 element: (
                     <PrivateRoute>
-                        {/* <AddTask /> */}
+                        <AddBooks/>
                     </PrivateRoute>
-                ),
+                )
             },
         ],
+    },
+    {
+        path: "*",
+        element: <PageNotFound />,
     },
 ]);
