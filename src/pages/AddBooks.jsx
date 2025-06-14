@@ -1,10 +1,10 @@
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext";
+import Swal from "sweetalert2";
 
 const AddBooks = () => {
     const { user } = useContext(AuthContext);
-
-    const [book, setBook] = useState({
+    const initialBookState = {
         book_title: "",
         cover_photo: "",
         total_page: "",
@@ -15,7 +15,8 @@ const AddBooks = () => {
         reading_status: "Read",
         book_overview: "",
         upvote: 0,
-    });
+    };
+    const [book, setBook] = useState(initialBookState);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -35,8 +36,7 @@ const AddBooks = () => {
         console.log(newBook);
 
         // Example API submission
-        /*
-        fetch("https://your-api-endpoint.com/books", {
+        fetch("http://localhost:3000/addNewBooks", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -45,13 +45,20 @@ const AddBooks = () => {
         })
             .then((res) => res.json())
             .then((data) => {
-                console.log("Book added:", data);
+                if (data?.insertedId) {
+                    Swal.fire({
+                        icon: "success",
+                        text: `Your task is posted`,
+                    });
+                    setBook(initialBookState); // reset the form
+                }
             })
             .catch((error) => {
                 console.error("Error adding book:", error);
             });
-        */
     };
+
+
 
     return (
         <div className="flex justify-center items-center min-h-screen p-4 bg-gray-50 pt-30 pb-20">
