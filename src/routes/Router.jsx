@@ -7,6 +7,7 @@ import PublicRoute from "./PublicRoute";
 import PageNotFound from "../pages/PageNotFound";
 import AddBooks from "../pages/AddBooks";
 import PrivateRoute from "./PrivateRoute";
+import MyBooks from "../pages/MyBooks";
 
 export const router = createBrowserRouter([
     {
@@ -41,9 +42,17 @@ export const router = createBrowserRouter([
                 path: "/add-book",
                 element: (
                     <PrivateRoute>
-                        <AddBooks/>
+                        <AddBooks />
                     </PrivateRoute>
-                )
+                ),
+            },
+            {
+                path: "/my-books",
+                element: (
+                    <PrivateRoute>
+                        <MyBooks />
+                    </PrivateRoute>
+                ),
             },
         ],
     },

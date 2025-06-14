@@ -19,7 +19,7 @@ const BookCard = ({ book }) => {
                 <img
                     src={cover_photo}
                     alt={book_title}
-                    className="h-64 object-cover rounded-xl mx-auto"
+                    className="h-64 object-cover rounded-xl mx-auto border border-gray-200 shadow"
                 />
             </div>
 
