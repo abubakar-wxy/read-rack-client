@@ -81,45 +81,54 @@ const MyBooks = () => {
                     You haven’t added any books yet.
                 </p>
             ) : (
-                <div className="overflow-x-auto">
-                    <table className="min-w-full bg-white border border-gray-200 text-sm">
+                <div className="overflow-x-auto rounded-lg shadow-md">
+                    <table className="min-w-full bg-white text-sm text-left">
                         <thead>
-                            <tr className="bg-gray-100 text-gray-700">
-                                <th className="py-3 px-4 border">Title</th>
-                                <th className="py-3 px-4 border">Author</th>
-                                <th className="py-3 px-4 border">Category</th>
-                                <th className="py-3 px-4 border">Progress</th>
-                                <th className="py-3 px-4 border">Actions</th>
+                            <tr className="bg-gradient-to-r from-purple-100 to-indigo-100 text-indigo-700 font-semibold">
+                                <th className="py-4 px-5">Title</th>
+                                <th className="py-4 px-5">Author</th>
+                                <th className="py-4 px-5">Category</th>
+                                <th className="py-4 px-5">Progress</th>
+                                <th className="py-4 px-5 text-center">
+                                    Actions
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            {books.map((book) => (
+                            {books.map((book, index) => (
                                 <tr
                                     key={book._id}
-                                    className="border-b hover:bg-gray-50"
+                                    className={`transition-all duration-200 ${
+                                        index % 2 === 0
+                                            ? "bg-white"
+                                            : "bg-gray-50"
+                                    } hover:bg-indigo-50`}
                                 >
-                                    <td className="py-2 px-4 border">
+                                    <td className="py-3 px-5">
                                         {book.book_title}
                                     </td>
-                                    <td className="py-2 px-4 border">
+                                    <td className="py-3 px-5">
                                         {book.book_author}
                                     </td>
-                                    <td className="py-2 px-4 border">
+                                    <td className="py-3 px-5">
                                         {book.book_category}
                                     </td>
-                                    <td className="py-2 px-4 border">
-                                        {book.reading_status || "Not started"}
+                                    <td className="py-3 px-5">
+                                        <span className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700">
+                                            {book.reading_status ||
+                                                "Not started"}
+                                        </span>
                                     </td>
-                                    <td className="py-2 px-4 border text-center space-x-2">
+                                    <td className="py-3 px-5 text-center space-x-2">
                                         <button
                                             onClick={() => handleView(book._id)}
-                                            className="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded"
+                                            className="bg-blue-500 hover:bg-blue-600 text-white py-1 px-3 rounded-md transition duration-200"
                                         >
                                             View
                                         </button>
                                         <button
                                             onClick={() => handleEdit(book._id)}
-                                            className="bg-yellow-400 hover:bg-yellow-500 text-white py-1 px-2 rounded"
+                                            className="bg-yellow-400 hover:bg-yellow-500 text-white py-1 px-3 rounded-md transition duration-200"
                                         >
                                             Edit
                                         </button>
@@ -127,7 +136,7 @@ const MyBooks = () => {
                                             onClick={() =>
                                                 handleDelete(book._id)
                                             }
-                                            className="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded"
+                                            className="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded-md transition duration-200"
                                         >
                                             Delete
                                         </button>
