@@ -10,7 +10,7 @@ const Footer = () => {
             <div className="text-center mb-6">
                 <Link
                     to="/"
-                    className="text-2xl font-extrabold flex justify-center items-center gap-2"
+                    className="text-2xl font-extrabold flex justify-center items-center gap-2 inline-block"
                 >
                     ReadRack
                 </Link>
