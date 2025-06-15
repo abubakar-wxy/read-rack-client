@@ -1,16 +1,32 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext";
-import { useNavigate } from "react-router";
+// import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import { FaBook } from "react-icons/fa";
+import axios from "axios";
+import UpdateBookModal from "../components/UpdateBookModal";
 
 const MyBooks = () => {
     const { user } = useContext(AuthContext);
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedBook, setSelectedBook] = useState(null);
+    const [formData, setFormData] = useState({
+        book_title: "",
+        cover_photo: "",
+        total_page: "",
+        book_author: "",
+        user_email: "",
+        user_name: "",
+        book_category: "Fiction",
+        reading_status: "Read",
+        book_overview: "",
+        upvote: 0,
+    });
 
-    useEffect(() => {
+    // Fetch books posted by the current user
+    const fetchMyBooks = () => {
         fetch(`http://localhost:3000/myPostedBooks/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
@@ -21,8 +37,13 @@ const MyBooks = () => {
                 console.error("Error fetching books:", error);
                 setLoading(false);
             });
+    };
+
+    useEffect(() => {
+        fetchMyBooks();
     }, [user.email]);
 
+    // Delete a book
     const handleDelete = (bookId) => {
         Swal.fire({
             title: "Are you sure?",
@@ -54,12 +75,59 @@ const MyBooks = () => {
         });
     };
 
-    const handleEdit = (bookId) => {
-        navigate(`/dashboard/edit-book/${bookId}`);
+    // Open modal with selected book data
+    const handleEdit = (book) => {
+        setSelectedBook(book);
+        setFormData({
+            book_title: book.book_title,
+            cover_photo: book.cover_photo,
+            total_page: book.total_page,
+            book_author: book.book_author,
+            user_email: book.user_email,
+            user_name: book.user_name,
+            book_category: book.book_category,
+            reading_status: book.reading_status,
+            book_overview: book.book_overview,
+            upvote: book.upvote,
+        });
+        document.getElementById("update_book_modal").showModal();
     };
 
-    const handleView = (bookId) => {
-        navigate(`/books/${bookId}`);
+    // Input change handler for modal form
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    // Submit modal update
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        axios
+            .patch(`http://localhost:3000/books/${selectedBook._id}`, formData)
+            .then((res) => {
+                if (res.data.modifiedCount > 0) {
+                    Swal.fire("Updated!", "Book has been updated.", "success");
+                    fetchMyBooks();
+                    handleModalClose();
+                } else {
+                    Swal.fire("No Changes", "Nothing was updated.", "info");
+                    handleModalClose();
+                }
+            })
+            .catch((error) => {
+                console.error("Update error:", error);
+                Swal.fire("Error", "Failed to update book", "error");
+                handleModalClose();
+            });
+    };
+
+    // close the modal after editing
+    const handleModalClose = () => {
+        setSelectedBook(null);
+        document.getElementById("update_book_modal").close();
     };
 
     if (loading) {
@@ -71,7 +139,7 @@ const MyBooks = () => {
     }
 
     return (
-        <div className="max-w-6xl mx-auto my-20 p-6 shadow rounded bg-white mt-35">
+        <div className="max-w-6xl mx-auto my-20 p-6 shadow rounded bg-white">
             <h1 className="text-2xl font-bold mb-6 flex items-center gap-2">
                 <FaBook />
                 My Books
@@ -121,14 +189,8 @@ const MyBooks = () => {
                                     </td>
                                     <td className="py-3 px-5 text-center space-x-2">
                                         <button
-                                            onClick={() => handleView(book._id)}
-                                            className="bg-blue-500 hover:bg-blue-600 text-white py-1 px-3 rounded-md transition duration-200"
-                                        >
-                                            View
-                                        </button>
-                                        <button
-                                            onClick={() => handleEdit(book._id)}
-                                            className="bg-yellow-400 hover:bg-yellow-500 text-white py-1 px-3 rounded-md transition duration-200"
+                                            onClick={() => handleEdit(book)}
+                                            className="bg-yellow-400 hover:bg-yellow-500 text-white py-1 px-3 rounded-md transition duration-200 cursor-pointer"
                                         >
                                             Edit
                                         </button>
@@ -136,7 +198,7 @@ const MyBooks = () => {
                                             onClick={() =>
                                                 handleDelete(book._id)
                                             }
-                                            className="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded-md transition duration-200"
+                                            className="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded-md transition duration-200 cursor-pointer"
                                         >
                                             Delete
                                         </button>
@@ -147,6 +209,12 @@ const MyBooks = () => {
                     </table>
                 </div>
             )}
+            <UpdateBookModal
+                formData={formData}
+                handleInputChange={handleInputChange}
+                handleSubmit={handleSubmit}
+                handleModalClose={handleModalClose}
+            />
         </div>
     );
 };
