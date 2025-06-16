@@ -9,6 +9,8 @@ import AddBooks from "../pages/AddBooks";
 import PrivateRoute from "./PrivateRoute";
 import MyBooks from "../pages/MyBooks";
 import MyProfile from "../pages/MyProfile";
+import BookShelf from "../pages/BookShelf";
+import BookDetails from "../components/BookDetails";
 
 export const router = createBrowserRouter([
     {
@@ -62,6 +64,14 @@ export const router = createBrowserRouter([
                         <MyProfile />
                     </PrivateRoute>
                 ),
+            },
+            {
+                path: "/bookshelf",
+                element: <BookShelf />
+            },
+            {
+                path: "/books/:id",
+                element: <BookDetails />
             },
         ],
     },

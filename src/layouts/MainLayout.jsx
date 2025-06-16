@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import ScrollToTop from "../components/ScrollToTop";
 import NavBar from "../components/NavBar";
 import { Outlet } from "react-router";
@@ -12,7 +12,15 @@ const MainLayout = () => {
                 <NavBar />
             </header>
             <main>
-                <Outlet />
+                <Suspense
+                    fallback={
+                        <div className="flex justify-center items-center min-h-[200px]">
+                            <span className="loading loading-bars loading-lg text-indigo-600"></span>
+                        </div>
+                    }
+                >
+                    <Outlet />
+                </Suspense>
             </main>
             <footer>
                 <Footer />
