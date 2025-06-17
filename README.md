@@ -1,12 +1,67 @@
-# React + Vite
+# 📚 Read Rac
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Site:** [https://read-rac.web.app/](https://read-rac.web.app/)
 
-Currently, two official plugins are available:
+## 🚀 Project Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Read Rac** is a full-featured virtual bookshelf web application that allows users to catalog, review, upvote, and track their reading journey. Built with modern web technologies, it provides a smooth user experience and secure authentication, enabling readers to engage with books and share their thoughts in an interactive environment.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Key Features
+
+- 📘 **Book Listing & Details**
+  - View book information (title, author, cover, overview, etc.)
+  - Filtered categories and popular books carousel
+  - Book detail page with upvotes and user reviews
+
+- 📝 **User Authentication**
+  - Secure sign up/login using Firebase Authentication
+  - Protected routes using custom `PrivateRoute`
+
+- 👍 **Upvote System**
+  - Authenticated users can upvote books (except their own)
+  - Real-time upvote updates
+
+- 💬 **Review System**
+  - Authenticated users can post, edit, and delete reviews
+  - One review per user per book enforced
+
+- 📚 **Personal Bookshelf**
+  - Track personal reading status (e.g., Reading, Completed)
+  - View and manage "My Books"
+
+- 📈 **Dashboard Analytics**
+  - Visual charts using Recharts to track reading trends
+
+---
+
+## 🧩 Technologies & Packages Used
+
+### 🔧 Frontend
+
+- **React 19** – Core frontend library
+- **React Router v7** – Client-side routing
+- **Axios** – For API requests
+- **Tailwind CSS v4** – Utility-first styling
+- **DaisyUI** – Component library for Tailwind
+- **Framer Motion** – Animation and transitions
+- **Recharts** – Charting and data visualization
+- **React Slick + Slick Carousel** – Book sliders
+- **SweetAlert2** – Alert and confirmation modals
+- **React Icons** – Icon support
+
+### 🔒 Authentication
+
+- **Firebase Auth** – For user login, registration, and protection
+
+### 🔨 Dev & Build Tools
+
+- **Vite** – Lightning-fast dev server and bundler
+- **ESLint** – Code quality and linting
+- **React Refresh & Hooks Plugins** – React-specific linting
+
+---
+
+## 📁 Folder Structure Highlights
+

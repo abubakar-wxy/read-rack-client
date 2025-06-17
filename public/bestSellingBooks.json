@@ -1,0 +1,46 @@
+[
+    {
+        "title": "Simple Things You To Save BOOK",
+        "image": "https://i.ibb.co.com/LX3vNFpg/read-rac-books-017.jpg",
+        "author": "Albert",
+        "price": 30.0,
+        "originalPrice": 39.99,
+        "isHot": true,
+        "rating": 4
+    },
+    {
+        "title": "Simple Things You To Save BOOK",
+        "image": "https://i.ibb.co.com/Mkp0hG0b/read-rac-books-016.jpg",
+        "author": "Wilson",
+        "price": 30.0,
+        "originalPrice": 39.99,
+        "isHot": true,
+        "discount": "-30%",
+        "rating": 4
+    },
+    {
+        "title": "How Deal With Very Bad BOOK",
+        "image": "https://i.ibb.co.com/tPv9BLmc/read-rac-books-015.jpg",
+        "author": "Alexander",
+        "price": 30.0,
+        "originalPrice": 39.99,
+        "rating": 4
+    },
+    {
+        "title": "Qple GPad With Retina Sisplay",
+        "image": "https://i.ibb.co.com/qFR62TpX/read-rac-books-013.jpg",
+        "author": "Esther",
+        "price": 30.0,
+        "originalPrice": 39.99,
+        "rating": 4.5
+    },
+    {
+        "title": "Qple GPad With Retina Sisplay",
+        "image": "https://i.ibb.co.com/SwqwHKbR/read-rac-books-014.jpg",
+        "author": "Hawkins",
+        "price": 30.0,
+        "originalPrice": 39.99,
+        "isHot": true,
+        "rating": 4
+    }
+]

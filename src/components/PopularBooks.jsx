@@ -4,15 +4,18 @@ import { FaBook } from "react-icons/fa";
 
 const PopularBooks = () => {
     const [popularBooks, setPopularBooks] = useState([]);
+    const { loading, setLoading } = useState(true);
 
     useEffect(() => {
         fetch("https://read-rac-server.vercel.app/popularBooks")
             .then((res) => res.json())
             .then((data) => {
                 setPopularBooks(data);
+                setLoading(false)
             })
             .catch((error) => {
                 console.error("Failed to load popular books", error);
+                setLoading(false);
             });
     }, []);
 
@@ -27,11 +30,17 @@ const PopularBooks = () => {
                     Books
                 </span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 container mx-auto">
-                {popularBooks.map((book) => (
-                    <BookCard book={book} key={book._id} />
-                ))}
-            </div>
+            {loading ? (
+                <div className="text-center my-20">
+                    <span className="loading loading-bars loading-lg"></span>
+                </div>
+            ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 container mx-auto">
+                    {popularBooks.map((book) => (
+                        <BookCard book={book} key={book._id} />
+                    ))}
+                </div>
+            )}
         </div>
     );
 };

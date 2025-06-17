@@ -1,0 +1,52 @@
+[
+    {
+        "name": "J.K. Rowling",
+        "photo": "https://i.ibb.co.com/zWd1WNcT/1673641625474.jpg",
+        "bio": "Author of the best-selling Harry Potter series, known for her magical storytelling.",
+        "genre": "Fantasy",
+        "topBooks": [
+            "Harry Potter and the Philosopher's Stone",
+            "Harry Potter and the Chamber of Secrets",
+            "Harry Potter and the Prisoner of Azkaban"
+        ]
+    },
+    {
+        "name": "Malcolm Gladwell",
+        "photo": "https://i.ibb.co.com/sBXv52B/1739634434383.jpg",
+        "bio": "A journalist and author who explores the unexpected implications of social science research.",
+        "genre": "Non-Fiction",
+        "topBooks": ["Outliers", "The Tipping Point", "Blink"]
+    },
+    {
+        "name": "George R.R. Martin",
+        "photo": "https://i.ibb.co.com/jkLWPk9Y/1745083521509.jpg",
+        "bio": "Author of the epic fantasy series 'A Song of Ice and Fire', adapted into Game of Thrones.",
+        "genre": "Fantasy",
+        "topBooks": [
+            "A Game of Thrones",
+            "A Clash of Kings",
+            "A Storm of Swords"
+        ]
+    },
+    {
+        "name": "Michelle Obama",
+        "photo": "https://i.ibb.co.com/zTK5m4Xg/1701965940623.jpg",
+        "bio": "Former First Lady and author of the memoir 'Becoming', inspiring millions around the world.",
+        "genre": "Biography",
+        "topBooks": ["Becoming", "The Light We Carry"]
+    },
+    {
+        "name": "Stephen King",
+        "photo": "https://i.ibb.co.com/nqLz0ZxK/1697649772671.jpg",
+        "bio": "Master of horror, suspense, and supernatural fiction with more than 60 novels.",
+        "genre": "Horror",
+        "topBooks": ["The Shining", "It", "Misery"]
+    },
+    {
+        "name": "Yuval Noah Harari",
+        "photo": "https://i.ibb.co.com/gXtN64k/1744917380299.jpg",
+        "bio": "Historian and philosopher, known for 'Sapiens' and 'Homo Deus'.",
+        "genre": "History / Non-Fiction",
+        "topBooks": ["Sapiens", "Homo Deus", "21 Lessons for the 21st Century"]
+    }
+]
