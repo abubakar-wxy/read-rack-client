@@ -11,7 +11,7 @@ const PopularBooks = () => {
             .then((res) => res.json())
             .then((data) => {
                 setPopularBooks(data);
-                setLoading(false)
+                setLoading(false);
             })
             .catch((error) => {
                 console.error("Failed to load popular books", error);

@@ -26,7 +26,14 @@ const MyBooks = () => {
 
     // Fetch books posted by the current user
     const fetchMyBooks = () => {
-        fetch(`https://read-rac-server.vercel.app/myPostedBooks/${user.email}`)
+        fetch(
+            `https://read-rac-server.vercel.app/myPostedBooks/${user.email}`,
+            {
+                headers: {
+                    authorization: `Bearer ${user?.accessToken}`,
+                },
+            }
+        )
             .then((res) => res.json())
             .then((data) => {
                 setBooks(data);

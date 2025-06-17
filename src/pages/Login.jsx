@@ -10,7 +10,7 @@ const Login = () => {
     const [error, setError] = useState("");
     const [email, setEmail] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const { loginUser, setUser, signInWithGoogle, updateUser, user } =
+    const { loginUser, setUser, signInWithGoogle, updateUser } =
         useAuth(AuthProvider);
     const location = useLocation();
     const navigate = useNavigate();

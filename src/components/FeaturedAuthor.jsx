@@ -3,13 +3,20 @@ import { motion } from "framer-motion";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import useAuth from "../hooks/useAuth";
+import { AuthContext } from "../contexts/AuthContext";
 
 const FeaturedAuthor = () => {
     const [authors, setAuthors] = useState([]);
     const [loading, setLoading] = useState(true);
+    const { user } = useAuth(AuthContext);
 
     useEffect(() => {
-        fetch("https://read-rac-server.vercel.app/author")
+        fetch("https://read-rac-server.vercel.app/author", {
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`,
+            },
+        })
             .then((res) => res.json())
             .then((data) => {
                 setAuthors(data);

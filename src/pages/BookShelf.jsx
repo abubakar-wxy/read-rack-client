@@ -2,15 +2,25 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { FaBook } from "react-icons/fa";
 import { AiFillLike } from "react-icons/ai";
-import Loading from "../components/Loading";
+import useAuth from "../hooks/useAuth";
+import AuthProvider from "../contexts/AuthProvider";
 
 const BookShelf = () => {
     const [books, setBooks] = useState([]);
+    const [filteredBooks, setFilteredBooks] = useState([]);
+    const [searchText, setSearchText] = useState("");
+    const [statusFilter, setStatusFilter] = useState("All");
+
+    const { user } = useAuth(AuthProvider);
     const { loading, setLoading } = useState(true);
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch("https://read-rac-server.vercel.app/books")
+        fetch("https://read-rac-server.vercel.app/books", {
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`,
+            },
+        })
             .then((res) => res.json())
             .then((data) => {
                 setBooks(data);
@@ -22,6 +32,31 @@ const BookShelf = () => {
             });
     }, []);
 
+    // Filter books when searchText or statusFilter changes
+    useEffect(() => {
+        let filtered = [...books];
+
+        if (searchText) {
+            filtered = filtered.filter(
+                (book) =>
+                    book.book_title
+                        .toLowerCase()
+                        .includes(searchText.toLowerCase()) ||
+                    book.book_author
+                        .toLowerCase()
+                        .includes(searchText.toLowerCase())
+            );
+        }
+
+        if (statusFilter !== "All") {
+            filtered = filtered.filter(
+                (book) => book.reading_status === statusFilter
+            );
+        }
+
+        setFilteredBooks(filtered);
+    }, [searchText, statusFilter, books]);
+
     return (
         <div className="my-25">
             <div className="max-w-6xl mx-auto py-10 px-4">
@@ -29,6 +64,28 @@ const BookShelf = () => {
                     <FaBook />
                     Bookshelf
                 </h1>
+
+                {/* 🔍 Search and Filter */}
+                <div className="flex flex-col md:flex-row gap-4 mb-8 justify-center items-center">
+                    <input
+                        type="text"
+                        placeholder="Search by title or author"
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        className="px-4 py-2 border border-gray-300 rounded-md w-full md:w-1/2"
+                    />
+                    <select
+                        value={statusFilter}
+                        onChange={(e) => setStatusFilter(e.target.value)}
+                        className="px-4 py-2 border border-gray-300 rounded-md w-full md:w-1/4"
+                    >
+                        <option value="All">All Status</option>
+                        <option value="Read">Read</option>
+                        <option value="Reading">Reading</option>
+                        <option value="Want-to-Read">Want to Read</option>
+                    </select>
+                </div>
+
                 {loading ? (
                     <>
                         <div className="flex justify-center items-center min-h-[50vh]">
@@ -37,16 +94,16 @@ const BookShelf = () => {
                     </>
                 ) : (
                     <>
-                        {books.length === 0 ? (
-                            // <p className="text-center text-gray-500">
-                            //     No books found.
-                            // </p>
-                            <div className="flex justify-center items-center min-h-[50vh]">
-                                <span className="loading loading-bars loading-xl"></span>
-                            </div>
+                        {filteredBooks.length === 0 ? (
+                            <p className="text-center text-gray-500">
+                                No books found.
+                            </p>
                         ) : (
+                            // <div className="flex justify-center items-center min-h-[50vh]">
+                            //     <span className="loading loading-bars loading-xl"></span>
+                            // </div>
                             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                                {books.map((book) => (
+                                {filteredBooks.map((book) => (
                                     <div
                                         key={book._id}
                                         onClick={() =>

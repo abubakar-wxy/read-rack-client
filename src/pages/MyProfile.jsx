@@ -37,7 +37,11 @@ const MyProfile = () => {
     useEffect(() => {
         if (user?.email) {
             axiosInstance
-                .get(`/myPostedBooks/${user.email}`)
+                .get(`/myPostedBooks/${user.email}`, {
+                    headers: {
+                        authorization: `Bearer ${user?.accessToken}`,
+                    },
+                })
                 .then((res) => {
                     setBooks(res.data);
 
