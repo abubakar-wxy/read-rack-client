@@ -1,11 +1,13 @@
 import React, { use, useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router";
+import { Navigate, useNavigate, useParams } from "react-router";
 import Swal from "sweetalert2";
 import { AuthContext } from "../contexts/AuthContext";
+import ReviewsSection from "./ReviewSection";
 
 const BookDetails = () => {
+    const navigate = useNavigate();
     const { id } = useParams();
-    const { user, loading, setLoading } = use(AuthContext);
+    const { user, loading } = use(AuthContext);
     const [upvote, setUpvote] = useState(0);
     const [book, setBook] = useState(null);
 
@@ -15,38 +17,49 @@ const BookDetails = () => {
             .then((data) => {
                 setBook(data);
                 setUpvote(data?.upvote || 0);
-                setLoading(false);
             })
             .catch((err) => {
                 console.error("Error fetching book:", err);
-                setLoading(false);
                 Swal.fire("Error", "Failed to load book details", "error");
             });
     }, [id]);
 
     const handleUpvote = () => {
-        fetch(`http://localhost:3000/books/${id}/upvote`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ userEmail: user.email }),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    return res.json().then((data) => {
-                        throw new Error(data.error || "Failed to upvote");
-                    });
+        if (user && user?.email) {
+            fetch(`http://localhost:3000/books/${id}/upvote`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ userEmail: user?.email }),
+            })
+                .then((res) => {
+                    if (!res.ok) {
+                        return res.json().then((data) => {
+                            throw new Error(data.error || "Failed to upvote");
+                        });
+                    }
+                    return res.json();
+                })
+                .then(() => {
+                    setUpvote((prev) => prev + 1); // update UI instantly
+                })
+                .catch((error) => {
+                    console.error("Upvote error:", error.message);
+                    Swal.fire("Error", error.message, "error");
+                });
+        } else {
+            Swal.fire({
+                icon: "warning",
+                title: "Login Required",
+                text: "You must be logged in to upvote a book.",
+                confirmButtonText: "Go to Login",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    navigate("/login");
                 }
-                return res.json();
-            })
-            .then(() => {
-                setUpvote((prev) => prev + 1); // update UI instantly
-            })
-            .catch((error) => {
-                console.error("Upvote error:", error.message);
-                Swal.fire("Error", error.message, "error");
             });
+        }
     };
 
     if (loading) {
@@ -55,10 +68,6 @@ const BookDetails = () => {
                 <span className="loading loading-bars loading-lg"></span>
             </div>
         );
-    }
-
-    if (!user) {
-        return <Navigate to="/login" />;
     }
 
     if (!book) {
@@ -104,10 +113,8 @@ const BookDetails = () => {
                 </div>
             </div>
 
-            {/* Placeholder: Next steps below this line */}
-
             {/* 🔼 Upvote Button */}
-            {user?.email !== book.user_email && (
+            {user?.email !== book?.user_email && (
                 <button
                     onClick={handleUpvote}
                     className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-md transition"
@@ -115,14 +122,15 @@ const BookDetails = () => {
                     🔼 Upvote ({upvote})
                 </button>
             )}
-            {user.email === book.user_email && (
+            {user?.email === book?.user_email && (
                 <p className="mt-6 text-gray-500 italic">
                     You cannot upvote your own book.
                 </p>
             )}
 
-            
             {/* 💬 Reviews Section */}
+            <ReviewsSection/>
+
         </div>
     );
 };
