@@ -1,16 +1,17 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
-import { AuthContext } from "../contexts/AuthContext";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import AuthProvider from "../contexts/AuthProvider";
+import useAuth from "../hooks/useAuth";
 
 const Login = () => {
     document.title = "Login | Explore Events";
     const [error, setError] = useState("");
     const [email, setEmail] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const { loginUser, setUser, signInWithGoogle, updateUser } =
-        use(AuthContext);
+    const { loginUser, setUser, signInWithGoogle, updateUser, user } =
+        useAuth(AuthProvider);
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -69,6 +70,7 @@ const Login = () => {
             });
     };
 
+    
 
     return (
         <div className="flex justify-center min-h-screen items-center">

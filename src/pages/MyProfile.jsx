@@ -1,5 +1,5 @@
-import React, { use, useEffect, useState } from "react";
-import { AuthContext } from "../contexts/AuthContext";
+import React, { useEffect, useState } from "react";
+import AuthProvider from "../contexts/AuthProvider";
 import Swal from "sweetalert2";
 import axiosInstance from "../api/axiosInstance";
 import {
@@ -10,6 +10,7 @@ import {
     Legend,
     ResponsiveContainer,
 } from "recharts";
+import useAuth from "../hooks/useAuth";
 
 const COLORS = [
     "#8884d8",
@@ -23,12 +24,14 @@ const COLORS = [
 const MyProfile = () => {
     document.title = "My Profile | Virtual Bookshelf";
 
-    const { user, setUser, updateUser } = use(AuthContext);
+    const { user, setUser, updateUser } = useAuth(AuthProvider);
     const [name, setName] = useState(user?.displayName || "");
     const [photo, setPhoto] = useState(user?.photoURL || "");
     const [books, setBooks] = useState([]);
     const [categoryData, setCategoryData] = useState([]);
-    const isChanged = name.trim() !== (user?.displayName || "").trim() || photo.trim() !== (user?.photoURL || "").trim();
+    const isChanged =
+        name.trim() !== (user?.displayName || "").trim() ||
+        photo.trim() !== (user?.photoURL || "").trim();
 
     // Fetch user's books
     useEffect(() => {

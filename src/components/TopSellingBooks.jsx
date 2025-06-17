@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
+import { motion } from "framer-motion";
 import { FaShoppingCart, FaStar, FaStarHalfAlt } from "react-icons/fa";
 
 const TopSellingBooks = () => {
     const [popularBooks, setPopularBooks] = useState([]);
-    const { loading, setLoading } = useState(true);
+    const [loading, setLoading] = useState(true); // Fixed incorrect destructuring
 
     useEffect(() => {
         fetch("https://read-rac-server.vercel.app/bestSellingBooks")
@@ -42,6 +43,18 @@ const TopSellingBooks = () => {
         ],
     };
 
+    const cardVariants = {
+        hidden: { opacity: 0, y: 100 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.6,
+                ease: "easeOut",
+            },
+        },
+    };
+
     if (loading) {
         return (
             <div className="flex justify-center items-center min-h-[200px]">
@@ -57,8 +70,14 @@ const TopSellingBooks = () => {
                     Top Selling Books
                 </h2>
                 <Slider {...settings}>
-                    {popularBooks.map((book) => (
-                        <div key={book.id} className="p-4">
+                    {popularBooks.map((book, index) => (
+                        <motion.div
+                            key={book.id}
+                            className="p-4"
+                            variants={cardVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                        >
                             <div className="bg-white rounded-xl p-4 relative border border-gray-200 shadow">
                                 {book.isHot && (
                                     <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded">
@@ -112,7 +131,7 @@ const TopSellingBooks = () => {
                                     <FaShoppingCart /> Add To Cart
                                 </button>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </Slider>
             </div>

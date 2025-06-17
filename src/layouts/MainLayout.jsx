@@ -23,17 +23,6 @@ const MainLayout = () => {
             <header>
                 <NavBar />
             </header>
-            {/* <main>
-                <Suspense
-                    fallback={
-                        <div className="flex justify-center items-center min-h-[200px]">
-                            <span className="loading loading-bars loading-lg text-indigo-600"></span>
-                        </div>
-                    }
-                >
-                    <Outlet />
-                </Suspense>
-            </main> */}
             <main>
                 {loading ? (
                     <div className="flex justify-center items-center min-h-[50vh]">

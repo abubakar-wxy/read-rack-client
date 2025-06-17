@@ -1,10 +1,11 @@
-import React, { use } from "react";
+import React from "react";
 import { Link, NavLink } from "react-router";
 import navLogo from "../assets/navLogo_001.png";
-import { AuthContext } from "../contexts/AuthContext";
+import AuthProvider from "../contexts/AuthProvider";
+import useAuth from "../hooks/useAuth";
 
 const NavBar = () => {
-    const { user, logOut, loading } = use(AuthContext);
+    const { user, logOut, loading } = useAuth(AuthProvider);
 
     const handleLogOut = () => {
         logOut()
@@ -15,6 +16,8 @@ const NavBar = () => {
                 console.log(error);
             });
     };
+
+    // console.log("this is the access token: ", user.accessToken);
 
     return (
         <div className="navbar bg-base-100 shadow-md fixed top-0 z-50 px-4">

@@ -1,14 +1,16 @@
-import React, { use, useState } from 'react';
-import { FcGoogle } from 'react-icons/fc';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { validatePassword } from '../utilities/utilityFunctions';
-import { AuthContext } from '../contexts/AuthContext';
-import { FiEye, FiEyeOff } from 'react-icons/fi';
+import React, { use, useState } from "react";
+import { FcGoogle } from "react-icons/fc";
+import { Link, useLocation, useNavigate } from "react-router";
+import { validatePassword } from "../utilities/utilityFunctions";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+import AuthProvider from "../contexts/AuthProvider";
+import useAuth from "../hooks/useAuth";
 
 const Registration = () => {
     const [nameError, setNameError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const { createUser, setUser, updateUser, signInWithGoogle } = use(AuthContext);
+    const { createUser, setUser, updateUser, signInWithGoogle } =
+        useAuth(AuthProvider);
     const location = useLocation();
     const navigate = useNavigate();
 

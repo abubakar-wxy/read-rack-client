@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useContext } from "react";
-import { AuthContext } from "../contexts/AuthContext";
-import { useNavigate, useParams } from "react-router";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router";
 import Swal from "sweetalert2";
+import useAuth from "../hooks/useAuth";
+import AuthProvider from "../contexts/AuthProvider";
 
 const ReviewsSection = () => {
-    const navigate = useNavigate();
-    const { user } = useContext(AuthContext);
+    const { user } = useAuth(AuthProvider);
     const { id: bookId } = useParams();
     const [reviews, setReviews] = useState([]);
     const [userReview, setUserReview] = useState("");
@@ -96,7 +96,7 @@ const ReviewsSection = () => {
             <h2 className="text-xl font-semibold mb-4">💬 Reviews</h2>
 
             {loading ? (
-                <p>Loading reviews...</p>
+                <span className="loading loading-dots loading-xs"></span>
             ) : (
                 <>
                     <div className="space-y-4 mb-6">

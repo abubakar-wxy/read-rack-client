@@ -38,9 +38,12 @@ const BookShelf = () => {
                 ) : (
                     <>
                         {books.length === 0 ? (
-                            <p className="text-center text-gray-500">
-                                No books found.
-                            </p>
+                            // <p className="text-center text-gray-500">
+                            //     No books found.
+                            // </p>
+                            <div className="flex justify-center items-center min-h-[50vh]">
+                                <span className="loading loading-bars loading-xl"></span>
+                            </div>
                         ) : (
                             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                                 {books.map((book) => (

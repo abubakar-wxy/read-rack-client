@@ -1,9 +1,10 @@
-import React, { useContext, useState } from "react";
-import { AuthContext } from "../contexts/AuthContext";
+import React, { useState } from "react";
+import AuthProvider from "../contexts/AuthProvider";
 import Swal from "sweetalert2";
+import useAuth from "../hooks/useAuth";
 
 const AddBooks = () => {
-    const { user } = useContext(AuthContext);
+    const { user } = useAuth(AuthProvider);
     const initialBookState = {
         book_title: "",
         cover_photo: "",

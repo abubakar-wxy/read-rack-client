@@ -1,13 +1,14 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import Swal from "sweetalert2";
-import { AuthContext } from "../contexts/AuthContext";
 import ReviewsSection from "./ReviewSection";
+import useAuth from "../hooks/useAuth";
+import AuthProvider from "../contexts/AuthProvider";
 
 const BookDetails = () => {
     const navigate = useNavigate();
     const { id } = useParams();
-    const { user, loading } = use(AuthContext);
+    const { user, loading } = useAuth(AuthProvider);
     const [upvote, setUpvote] = useState(0);
     const [book, setBook] = useState(null);
 
@@ -72,8 +73,8 @@ const BookDetails = () => {
 
     if (!book) {
         return (
-            <div className="text-center my-20 text-red-600 font-semibold">
-                Book not found.
+            <div className="flex justify-center items-center min-h-[50vh]">
+                <span className="loading loading-bars loading-xl"></span>
             </div>
         );
     }

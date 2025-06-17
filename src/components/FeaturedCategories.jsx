@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
+import { motion } from "framer-motion";
 import { FaBook, FaBookOpen, FaMagic } from "react-icons/fa";
 import { MdCategory } from "react-icons/md";
 
@@ -24,9 +25,27 @@ const categories = [
     },
 ];
 
+const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (i) => ({
+        opacity: 1,
+        y: 0,
+        transition: {
+            delay: i * 0.2,
+            duration: 0.6,
+            ease: "easeOut",
+        },
+    }),
+};
+
 const FeaturedCategories = () => {
     return (
-        <section className="my-25">
+        <motion.section
+            className="my-20"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.2 }}
+        >
             <div className="container mx-auto px-4">
                 <h2 className="text-3xl font-bold mb-8 text-center">
                     <span className="flex items-center justify-center gap-3">
@@ -40,9 +59,14 @@ const FeaturedCategories = () => {
                     </span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {categories.map((cat) => (
-                        <Link to={`/books/category/${cat.slug}`} key={cat.name}>
-                            <div className="p-6 bg-white border border-gray-200 shadow rounded-full text-center hover:shadow-md transition-all cursor-pointer">
+                    {categories.map((cat, i) => (
+                        <motion.div
+                            key={cat.name}
+                            variants={cardVariants}
+                            custom={i}
+                            className="p-6 bg-white border border-gray-200 shadow rounded-full text-center hover:shadow-md transition-all cursor-pointer"
+                        >
+                            <Link to={`/books/category/${cat.slug}`}>
                                 <div className="mb-4 inline-block mx-auto">
                                     {cat.icon}
                                 </div>
@@ -52,12 +76,12 @@ const FeaturedCategories = () => {
                                 <p className="text-gray-600 text-sm">
                                     {cat.description}
                                 </p>
-                            </div>
-                        </Link>
+                            </Link>
+                        </motion.div>
                     ))}
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 };
 

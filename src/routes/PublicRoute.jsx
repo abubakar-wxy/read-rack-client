@@ -1,11 +1,11 @@
 import { use } from "react";
-import { AuthContext } from "../contexts/AuthContext";
 import { Navigate, useLocation } from "react-router";
 import Loading from "../components/Loading";
-
+import AuthProvider from "../contexts/AuthProvider";
+import useAuth from "../hooks/useAuth";
 
 const PublicRoute = ({ children }) => {
-    const { user, loading } = use(AuthContext);
+    const { user, loading } = useAuth(AuthProvider);
     const location = useLocation();
 
     if (loading) {

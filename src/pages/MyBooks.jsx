@@ -1,14 +1,13 @@
-import React, { useContext, useEffect, useState } from "react";
-import { AuthContext } from "../contexts/AuthContext";
-// import { useNavigate } from "react-router";
+import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { FaBook } from "react-icons/fa";
 import axios from "axios";
 import UpdateBookModal from "../components/UpdateBookModal";
+import AuthProvider from "../contexts/AuthProvider";
+import useAuth from "../hooks/useAuth";
 
 const MyBooks = () => {
-    const { user } = useContext(AuthContext);
-    // const navigate = useNavigate();
+    const { user } = useAuth(AuthProvider);
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedBook, setSelectedBook] = useState(null);
