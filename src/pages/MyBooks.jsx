@@ -27,7 +27,7 @@ const MyBooks = () => {
 
     // Fetch books posted by the current user
     const fetchMyBooks = () => {
-        fetch(`http://localhost:3000/myPostedBooks/${user.email}`)
+        fetch(`https://read-rac-server.vercel.app/myPostedBooks/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
                 setBooks(data);
@@ -55,7 +55,7 @@ const MyBooks = () => {
             confirmButtonText: "Yes, delete it!",
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/books/${bookId}`, {
+                fetch(`https://read-rac-server.vercel.app/books/${bookId}`, {
                     method: "DELETE",
                 })
                     .then((res) => res.json())
@@ -106,7 +106,10 @@ const MyBooks = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         axios
-            .patch(`http://localhost:3000/books/${selectedBook._id}`, formData)
+            .patch(
+                `https://read-rac-server.vercel.app/books/${selectedBook._id}`,
+                formData
+            )
             .then((res) => {
                 if (res.data.modifiedCount > 0) {
                     Swal.fire("Updated!", "Book has been updated.", "success");

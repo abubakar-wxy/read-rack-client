@@ -36,7 +36,7 @@ const AddBooks = () => {
         console.log(newBook);
 
         // Example API submission
-        fetch("http://localhost:3000/addNewBooks", {
+        fetch("https://read-rac-server.vercel.app/addNewBooks", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -57,8 +57,6 @@ const AddBooks = () => {
                 console.error("Error adding book:", error);
             });
     };
-
-
 
     return (
         <div className="flex justify-center items-center min-h-screen p-4 bg-gray-50 pt-30 pb-20">

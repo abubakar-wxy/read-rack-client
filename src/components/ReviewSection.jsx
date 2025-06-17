@@ -14,7 +14,7 @@ const ReviewsSection = () => {
 
     // Fetch reviews
     const fetchReviews = () => {
-        fetch(`http://localhost:3000/reviews/${bookId}`)
+        fetch(`https://read-rac-server.vercel.app/reviews/${bookId}`)
             .then((res) => res.json())
             .then((data) => {
                 setReviews(data);
@@ -58,7 +58,7 @@ const ReviewsSection = () => {
             review_text: userReview,
         };
 
-        fetch("http://localhost:3000/reviews", {
+        fetch("https://read-rac-server.vercel.app/reviews", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(reviewData),
@@ -72,9 +72,12 @@ const ReviewsSection = () => {
 
     // Delete review
     const handleDelete = () => {
-        fetch(`http://localhost:3000/reviews/${bookId}/${user?.email}`, {
-            method: "DELETE",
-        })
+        fetch(
+            `https://read-rac-server.vercel.app/reviews/${bookId}/${user?.email}`,
+            {
+                method: "DELETE",
+            }
+        )
             .then((res) => res.json())
             .then(() => {
                 Swal.fire(

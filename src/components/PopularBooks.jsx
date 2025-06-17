@@ -6,7 +6,7 @@ const PopularBooks = () => {
     const [popularBooks, setPopularBooks] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:3000/popularBooks")
+        fetch("https://read-rac-server.vercel.app/popularBooks")
             .then((res) => res.json())
             .then((data) => {
                 setPopularBooks(data);

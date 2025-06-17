@@ -12,7 +12,7 @@ const BookDetails = () => {
     const [book, setBook] = useState(null);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/books/${id}`)
+        fetch(`https://read-rac-server.vercel.app/books/${id}`)
             .then((res) => res.json())
             .then((data) => {
                 setBook(data);
@@ -26,7 +26,7 @@ const BookDetails = () => {
 
     const handleUpvote = () => {
         if (user && user?.email) {
-            fetch(`http://localhost:3000/books/${id}/upvote`, {
+            fetch(`https://read-rac-server.vercel.app/books/${id}/upvote`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
@@ -78,7 +78,6 @@ const BookDetails = () => {
         );
     }
 
-
     return (
         <div className="max-w-4xl mx-auto p-6 my-12 bg-white shadow rounded-lg mt-25">
             <div className="flex flex-col md:flex-row gap-6">
@@ -129,8 +128,7 @@ const BookDetails = () => {
             )}
 
             {/* 💬 Reviews Section */}
-            <ReviewsSection/>
-
+            <ReviewsSection />
         </div>
     );
 };
