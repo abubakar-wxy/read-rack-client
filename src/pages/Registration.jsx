@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { validatePassword } from "../utilities/utilityFunctions";
@@ -130,7 +130,7 @@ const Registration = () => {
                             placeholder="Email"
                             required
                         />
-
+                        
                         {/* password  */}
                         <label className="label">Password</label>
                         <div className="relative">

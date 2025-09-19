@@ -1,4 +1,3 @@
-import { use } from "react";
 import { Navigate, useLocation } from "react-router";
 import Loading from "../components/Loading";
 import AuthProvider from "../contexts/AuthProvider";

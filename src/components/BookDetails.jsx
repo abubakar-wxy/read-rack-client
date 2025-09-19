@@ -13,7 +13,7 @@ const BookDetails = () => {
     const [book, setBook] = useState(null);
 
     const readingStages = ["Want-to-Read", "Reading", "Read"];
-
+    
     useEffect(() => {
         fetch(`https://read-rac-server.vercel.app/books/${id}`, {
             headers: {
